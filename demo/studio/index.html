@@ -257,18 +257,19 @@ details[open]::details-content{block-size:auto;opacity:1}
 }
 
 #shop{isolation:isolate;overflow:hidden;background:#0d0d0d}
-#shop::before,#shop::after{content:"";position:absolute;inset:-6%;pointer-events:none;z-index:-1;background:url("https://framerusercontent.com/images/QGkBYBbdRbgqTuOchuqlmtWA4.png") center/cover no-repeat;opacity:.81}
-#shop::after{mix-blend-mode:screen;opacity:.85;mask-image:linear-gradient(112deg,transparent 36%,black 50%,transparent 64%);mask-size:100% 100%}
-@media(prefers-reduced-motion:no-preference){
-#shop::before,#shop::after{animation:orbitPattern 19s ease-in-out infinite alternate;animation-play-state:paused}
-#shop::after{animation:orbitPattern 19s ease-in-out infinite alternate,traceLight 9s ease-in-out infinite;animation-play-state:paused}
-#shop.moving::before,#shop.moving::after{animation-play-state:running}
+#cipher{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 50% 49%,#16201760,transparent 65%),#0a0b0b}
+#cipher canvas{position:absolute;top:50%;left:50%;width:min(90vw,115svh);height:auto;translate:-50% -50%;animation:turnCode 49s linear infinite paused}
+#cipher canvas+canvas{width:min(65vw,84svh);animation-direction:reverse;animation-duration:32s;opacity:.76}
+#shop.running canvas{animation-play-state:running}
+#cipher:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,#090a0a 0%,transparent 20%,transparent 70%,#090a0aad),radial-gradient(ellipse 32% 14% at 50% 82%,#090a0a 25%,transparent),radial-gradient(ellipse 29% 10% at 50% 17%,#090a0ae0,transparent)}
+@keyframes turnCode{to{transform:rotate(360deg)}}
+#shop h2,.card,.see,.side span{text-shadow:0 1px 5px #000,0 0 12px black}
+#shop .see{background:#090a0aeb}
+#shop .see:hover{text-shadow:none}
+@media(max-width:850px){#cipher canvas{width:157vw;max-width:95svh}#cipher canvas+canvas{width:116vw;max-width:73svh}
+#cipher:after{background:linear-gradient(#090a0a 0%,#090a0a96 19%,transparent 32%,transparent 62%,#090a0ae0 79%,#090a0a)}
 }
-@keyframes orbitPattern{0%{transform:translate(-1%,1%) rotate(-2deg)}50%{transform:translate(1%,-1.4%) scale(1.055)}100%{transform:translate(0,1%) rotate(2deg) scale(1.03)}}
-@keyframes traceLight{0%,100%{opacity:.04}50%{opacity:.8}}
-@media(prefers-reduced-motion:reduce){#shop::after{display:none}}
-#shop::before,#shop::after{will-change:transform,opacity}
-#shop:not(.moving)::before,#shop:not(.moving)::after{will-change:auto}
+@media(prefers-reduced-motion:reduce){#cipher canvas{animation:none}}
 #reel video{backface-visibility:hidden}
 .down{transition:none}
 @media(pointer:coarse){header{backdrop-filter:none;background:#090909f5}}
@@ -323,7 +324,7 @@ SOFTWARE.
 <main><div id="journey"><div id="products"></div><div class="scene"><div id="reel"><video poster="https://framerusercontent.com/images/qBkAnAvxNRsfxNQ2a40xlS3Cs.jpeg" muted playsinline loop aria-label="Locked In campaign film"></video></div><div class="hero" id="film"><div id="origin"></div><div class="stamp">100% Organic cotton &nbsp; / &nbsp; Made in Greece</div>
 <div class="copy"><p><i></i> Available now &nbsp; / &nbsp; HADAN</p><h1>Locked In</h1><p class="product"><span>Black T-shirt</span><strong>€25.99</strong></p><a class="pill" href="#item-01" aria-label="Shop the Locked In T-shirt">Shop now <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 <a class="down" href="#products"><span></span> Explore ↓</a></div>
-<section id="shop"><h2>Shop the drop</h2><a class="side front" href="#item-01" data-thumb="2"><img alt="Locked In chest print" src="https://framerusercontent.com/images/CghL8g0L1UCKW6qIEmPGe9rumc.jpeg"><span>01 / Front ↗</span></a><a class="side back" href="#item-01" data-thumb="3"><img alt="Locked In back graphic" src="https://framerusercontent.com/images/crdrVdmYmOog18ZfoNogw4KUqk.jpeg"><span>02 / Back ↗</span></a>
+<section id="shop"><div id="cipher" aria-hidden="true"><canvas></canvas><canvas></canvas></div><h2>Shop the drop</h2><a class="side front" href="#item-01" data-thumb="2"><img alt="Locked In chest print" src="https://framerusercontent.com/images/CghL8g0L1UCKW6qIEmPGe9rumc.jpeg"><span>01 / Front ↗</span></a><a class="side back" href="#item-01" data-thumb="3"><img alt="Locked In back graphic" src="https://framerusercontent.com/images/crdrVdmYmOog18ZfoNogw4KUqk.jpeg"><span>02 / Back ↗</span></a>
 <a class="card" href="#item-01"><div id="package"></div>
 <span>Locked In T-Shirt</span><strong>€25.99</strong><span class="go">↗</span></a><a class="see" href="#item-01">View product ↗</a></section></div></div>
 <section id="collection"><div class="feature"><article><p>02 &nbsp; / &nbsp; Sneak peek</p><h2>Next drop</h2><p>Coming soon</p><a class="pill" href="#drop">Waitlist <b>↓</b></a></article><div id="frames" role="region" aria-label="Next drop gallery" aria-roledescription="carousel"><button id="stage" aria-label="Enlarge current photograph"></button><div id="controls"><button aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg></button><span id="count" aria-live="polite"></span><button aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg></button></div></div>
@@ -411,7 +412,7 @@ function measureScene(){
  geometry={scene,start,end,range:journey.offsetHeight-scene.height}
  lastT=-1
 }
-function positionFilm(){
+function positionFilm(){shopEl.classList.toggle("running",!document.hidden&&!reduced&&!document.body.classList.contains("detail")&&scrollY>innerHeight*.15&&scrollY<journey.offsetHeight)
  queued=false
  updateNav()
  const detail=document.body.classList.contains('detail')
@@ -438,7 +439,7 @@ function positionFilm(){
   el.style.opacity=intro;el.style.visibility=intro?'visible':'hidden'
   el.style.translate='0 '+(-52*(1-intro))+'px'
  }
- shopEl.style.opacity=out;for(const el of shopEls)el.style.opacity=ease(clamp((t-.48)/.44))
+ shopEl.style.opacity=out;shopEl.classList.toggle("revealed",out>0);for(const el of shopEls)el.style.opacity=ease(clamp((t-.48)/.44))
  if(shopEl.inert!==(t<.61))shopEl.inert=t<.61
  shopTitle.style.opacity=clamp((t-.63)/.32)
  for(const el of sides)el.style.translate=(el.classList.contains('front')?-1:1)*44*(1-out)+'px 0'
@@ -556,7 +557,42 @@ document.addEventListener('keydown',e=>{
  }else if(e.target.closest('#frames')){e.preventDefault();frame(step)}
 })
 
-const shopPattern=document.querySelector('#shop')
-new IntersectionObserver(([entry])=>shopPattern.classList.toggle('moving',entry.isIntersecting)).observe(shopPattern)
+// Cache glyphs once. Only the two composited rings rotate.
+const field=$('#cipher'),motionPref=matchMedia('(prefers-reduced-motion: reduce)')
+let seed=71
+function randomGlyph(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function drawBand(canvas,outer){
+ const side=outer?1440:1080,c=canvas.getContext('2d')
+ canvas.width=canvas.height=side
+ c.translate(side/2,side/2)
+ const tau=2*Math.PI,glyphs='0101<>/{}#XAF_+*HADAN'
+ for(let row=0;row<20;row++){
+  const r=side*(.345+row*.0075),n=Math.floor(r*tau/12)
+  for(let col=0;col<n;col++){
+   const a=col*tau/n
+   const density=.42+.24*Math.cos(7*a+row*.14)+.13*Math.sin(19*a-row*.31)
+   if(randomGlyph()>density*(1-Math.abs(row-10)/13))continue
+   const x=r*Math.cos(a),y=r*Math.sin(a)
+   const lime=randomGlyph()<.23
+   c.fillStyle=lime?'#acff75':'#e0e9e9'
+   c.globalAlpha=(.16+.68*randomGlyph())*(1-Math.abs(10-row)*.05)
+   if(randomGlyph()<.42)c.fillRect(x,y,2,2)
+   else{c.font=(outer?10:12)+'px monospace';c.fillText(glyphs[Math.floor(randomGlyph()*glyphs.length)],x,y)}
+  }
+ }
+ c.strokeStyle='#b9ff91'
+ for(let j=0;j<120;j++){
+  const a=j*tau/120,r=side*.336
+  c.globalAlpha=j%10===0?.85:.25
+  const length=j%10===0?13:4
+  c.beginPath();c.moveTo(r*Math.cos(a),r*Math.sin(a));c.lineTo((r-length)*Math.cos(a),(r-length)*Math.sin(a));c.stroke()
+ }
+ for(let i=0;i<6;i++){
+  c.globalAlpha=.6;c.lineWidth=2;c.beginPath();c.arc(0,0,side*.499,i*tau/6,i*tau/6+.08+randomGlyph()*.21);c.stroke()
+ }
+}
+const bands=field.querySelectorAll('canvas')
+drawBand(bands[0],true);drawBand(bands[1],false)
+
 new IntersectionObserver(([entry])=>entry.target.classList.toggle('inview',entry.isIntersecting)).observe($('#drop'))
 </script></body></html>
